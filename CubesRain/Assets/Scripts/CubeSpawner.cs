@@ -47,11 +47,6 @@ public class CubeSpawner : MonoBehaviour
     {
         FallingCube cube = _cubePool.Get();
 
-        if (cube == null)
-        {
-            return;
-        }
-
         Vector3 spawnPosition = GetRandomSpawnPosition();
 
         cube.PrepareForSpawn();

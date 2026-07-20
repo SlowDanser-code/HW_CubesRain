@@ -23,7 +23,18 @@ public class CubePool : MonoBehaviour
             }
         }
 
-        return null;
+        return CreateCube();
+    }
+
+    private void OnDestroy()
+    {
+        foreach (FallingCube cube in _cubes)
+        {
+            if (cube != null)
+            {
+                cube.LifetimeEnded -= OnCubeLifetimeEnded;
+            }
+        }
     }
 
     private void CreateInitialCubes()
@@ -34,7 +45,7 @@ public class CubePool : MonoBehaviour
         }
     }
 
-    private void CreateCube()
+    private FallingCube CreateCube()
     {
         FallingCube cube = Instantiate(_cubePrefab, transform);
 
@@ -42,6 +53,8 @@ public class CubePool : MonoBehaviour
 
         cube.gameObject.SetActive(false);
         _cubes.Add(cube);
+
+        return cube;
     }
 
     private void OnCubeLifetimeEnded(FallingCube cube)
